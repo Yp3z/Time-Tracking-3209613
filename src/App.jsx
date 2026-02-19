@@ -1,56 +1,43 @@
-import './App.css';
+import { useState } from 'react'
+import { User } from './components/User'
 
-function App() {
-  const activities = [
-    { name: 'Work', hours: 32, lastWeek: 36, color: 'coral' },
-    { name: 'Play', hours: 10, lastWeek: 8, color: 'cyan' },
-    { name: 'Study', hours: 4, lastWeek: 7, color: 'pink' },
-    { name: 'Exercise', hours: 4, lastWeek: 5, color: 'green' },
-    { name: 'Social', hours: 5, lastWeek: 10, color: 'purple' },
-    { name: 'Self Care', hours: 2, lastWeek: 2, color: 'yellow' }
-  ];
-
-  return (
-    <div className="app">
-      <div className="container">
-        <div className="grid">
-          {/* Tarjeta de perfil */}
-          <div className="profile-card">
-            <div className="profile-header">
-              <img 
-                src="https://i.pravatar.cc/150?img=12" 
-                alt="Profile" 
-                className="profile-image"
-              />
-              <div className="profile-info">
-                <p className="report-for">Report for</p>
-                <h1 className="profile-name">Jeremy Robson</h1>
-              </div>
-            </div>
-            <div className="time-filters">
-              <button className="filter-btn">Daily</button>
-              <button className="filter-btn active">Weekly</button>
-              <button className="filter-btn">Monthly</button>
-            </div>
-          </div>
-
-          {/* Tarjetas de actividades */}
-          {activities.map((activity) => (
-            <div key={activity.name} className={`activity-card ${activity.color}`}>
-              <div className="activity-header">
-                <h3>{activity.name}</h3>
-                <button className="menu-btn">⋯</button>
-              </div>
-              <div className="activity-content">
-                <p className="current-hours">{activity.hours}hrs</p>
-                <p className="last-week">Last Week - {activity.lastWeek}hrs</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+const data = {
+  daily: {
+    work:     { current: '5hrs',  prev: 'Yesterday - 6hrs' },
+    play:     { current: '2hrs',  prev: 'Yesterday - 1hrs' },
+    study:    { current: '1hrs',  prev: 'Yesterday - 2hrs' },
+    exercise: { current: '1hrs',  prev: 'Yesterday - 1hrs' },
+    social:   { current: '1hrs',  prev: 'Yesterday - 2hrs' },
+    selfcare: { current: '0hrs',  prev: 'Yesterday - 1hrs' },
+  },
+  weekly: {
+    work:     { current: '32hrs', prev: 'Last Week - 36hrs' },
+    play:     { current: '10hrs', prev: 'Last Week - 8hrs'  },
+    study:    { current: '4hrs',  prev: 'Last Week - 7hrs'  },
+    exercise: { current: '4hrs',  prev: 'Last Week - 5hrs'  },
+    social:   { current: '5hrs',  prev: 'Last Week - 10hrs' },
+    selfcare: { current: '2hrs',  prev: 'Last Week - 2hrs'  },
+  },
+  monthly: {
+    work:     { current: '67hrs', prev: 'Last Month - 98hrs'  },
+    play:     { current: '40hrs',  prev: 'Last Month - 36hrs'  },
+    study:    { current: '18hrs',  prev: 'Last Month - 22hrs'  },
+    exercise: { current: '15hrs',  prev: 'Last Month - 12hrs'  },
+    social:   { current: '20hrs',  prev: 'Last Month - 25hrs'  },
+    selfcare: { current: '8hrs',   prev: 'Last Month - 6hrs'   },
+  },
 }
 
-export default App;
+export const App = () => {
+  const [period, setPeriod] = useState('weekly')
+
+  return (
+    <>
+      <User
+        data={data[period]}
+        period={period}
+        onPeriodChange={setPeriod}
+      />
+    </>
+  )
+}
